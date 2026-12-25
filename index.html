@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketResolver — Prediction Market Adjudication Terminal</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#050807;color:#c8f7d4;font-family:"DejaVu Sans Mono",monospace;overflow-x:hidden}
+.ticker{background:#0a120c;border-bottom:1px solid #1d3a24;padding:8px 0;white-space:nowrap;color:#7dff9a;font-size:13px;letter-spacing:1px}
+.ticker b{color:#ff4d4d}.ticker span{margin:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 34px;border-bottom:1px solid #1d3a24}
+.logo{font-size:30px;font-weight:bold;color:#fff}.logo i{color:#00ff66;font-style:normal}.logo small{display:block;font-size:11px;color:#5f8a6a;letter-spacing:3px;margin-top:3px}
+.badge{border:1px solid #00ff66;color:#00ff66;padding:8px 14px;font-size:12px;letter-spacing:2px}
+main{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;padding:22px 34px}
+.panel{background:#08100a;border:1px solid #1d3a24;padding:18px}
+h2{font-size:13px;letter-spacing:3px;color:#5f8a6a;margin-bottom:12px}h2::before{content:"> ";color:#00ff66}
+.q{font-size:21px;color:#fff;line-height:1.45;margin-bottom:14px}
+canvas{width:100%;height:220px;background:#040604;border:1px solid #14281a}
+.odds{margin-top:16px}.row{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:14px}
+.bar{flex:1;height:22px;background:#101a12;position:relative}.fill{position:absolute;inset:0;right:auto}
+.yes{background:#00c853;width:97%}.no{background:#ff1744;width:3%}
+.pct{width:58px;text-align:right;color:#fff;font-weight:bold}
+.log{font-size:13px;line-height:1.9;color:#8fd9a4;margin-top:14px}.log b{color:#00ff66}.log .r{color:#ff6b6b}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 6px;border-bottom:1px solid #14281a;text-align:left}th{color:#5f8a6a;letter-spacing:2px;font-size:11px}
+.up{color:#00ff66}.dn{color:#ff4d4d}.st{border:1px solid #2c5a38;padding:2px 8px;font-size:11px}
+label{font-size:11px;letter-spacing:2px;color:#5f8a6a;display:block;margin:12px 0 5px}
+input,select{width:100%;background:#040604;border:1px solid #24452d;color:#eaffef;padding:10px;font-family:inherit;font-size:13px}
+button{width:100%;margin-top:14px;padding:13px;background:#00c853;border:0;color:#021207;font-family:inherit;font-weight:bold;letter-spacing:2px;cursor:pointer}
+button.alt{background:transparent;border:1px solid #ff4d4d;color:#ff6b6b}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{padding:14px 34px 24px;color:#5f8a6a;font-size:12px;display:flex;justify-content:space-between}
+footer code{color:#7dff9a}
+</style></head><body>
+<div class="ticker"><span>MRKT/GEN ▲ 0.97</span><span>YES <b style="color:#00ff66">97¢</b></span><span>NO <b>3¢</b></span><span>VALIDATORS 5/5 AGREE</span><span>STUDIONET DEMO</span><span>DISPUTES OPEN 1</span><span>EVIDENCE HASH fnv1a32:0e7ca8e4</span></div>
+<header><div class="logo">MARKET<i>RESOLVER</i><small>PREDICTION MARKET ADJUDICATION TERMINAL</small></div><div class="badge">● STUDIONET LIVE</div></header>
+<main>
+<section class="panel"><h2>FEATURED MARKET #0</h2>
+<div class="q">Does the GenLayer docs homepage describe GenLayer as an Intelligent Contracts platform?</div>
+<canvas id="c" width="760" height="220"></canvas>
+<div class="odds">
+<div class="row"><span style="width:44px;color:#00ff66">YES</span><div class="bar"><div class="fill yes"></div></div><span class="pct">97%</span></div>
+<div class="row"><span style="width:44px;color:#ff4d4d">NO</span><div class="bar"><div class="fill no"></div></div><span class="pct">3%</span></div></div>
+<div class="log">&gt; create_market(source=docs.genlayer.com, outcomes=[YES,NO])<br>&gt; validator_1..5 fetch source independently … <b>judge: YES</b><br>&gt; consensus reached · evidence excerpt + hash stored onchain<br>&gt; status: <b>RESOLVED</b> · dispute window open <span class="r">[1 counter-source allowed]</span></div>
+</section>
+<aside class="panel"><h2>CREATE MARKET</h2>
+<label>QUESTION</label><input value="Will the source confirm the claim?">
+<label>RESOLUTION SOURCE URL</label><input value="https://docs.genlayer.com/">
+<div class="cols"><div><label>OUTCOMES</label><input value="YES, NO"></div><div><label>DEADLINE (DAYS)</label><input value="0"></div></div>
+<button>▸ CREATE MARKET</button>
+<h2 style="margin-top:24px">RESOLVE / DISPUTE</h2>
+<label>MARKET ID</label><input value="0">
+<button>▸ RESOLVE BY CONSENSUS</button>
+<label>COUNTER-SOURCE URL (DISPUTE)</label><input placeholder="https://…">
+<button class="alt">⚠ DISPUTE ONCE</button>
+</aside>
+<section class="panel" style="grid-column:1/-1"><h2>MARKET BOOK</h2>
+<table><tr><th>ID</th><th>QUESTION</th><th>SOURCE</th><th>ODDS</th><th>STATUS</th><th>OUTCOME</th></tr>
+<tr><td>#0</td><td>GenLayer docs = Intelligent Contracts platform?</td><td>docs.genlayer.com</td><td class="up">YES 97¢</td><td><span class="st">RESOLVED</span></td><td class="up">YES</td></tr>
+<tr><td>#1</td><td>Example: will the cited page mention mainnet?</td><td>genlayer.com</td><td>YES 54¢</td><td><span class="st">OPEN</span></td><td>—</td></tr>
+<tr><td>#2</td><td>Example: disputed outcome under dual-source review</td><td>two sources</td><td class="dn">NO 61¢</td><td><span class="st">DISPUTED</span></td><td>—</td></tr></table></section>
+</main>
+<footer><span>Adjudication only · no custody · no payouts · validators re-judge independently, equivalence on outcome</span><code>0x73F07F146B7e606157Ce8fadb14bE661aa2b8fC5</code></footer>
+<script>
+const x=document.getElementById('c').getContext('2d');let p=40;const pts=[];
+for(let i=0;i<64;i++){p+= (Math.random()-0.36)*14; p=Math.max(18,Math.min(195,p)); pts.push(p)}
+x.strokeStyle='#14281a';for(let i=0;i<6;i++){x.beginPath();x.moveTo(0,i*44);x.lineTo(760,i*44);x.stroke()}
+pts.forEach((v,i)=>{const px=i*12+6,o=pts[i-1]||v,up=v>=o;x.strokeStyle=up?'#00ff66':'#ff1744';x.fillStyle=x.strokeStyle;
+x.beginPath();x.moveTo(px+3,220-Math.max(o,v)-9);x.lineTo(px+3,220-Math.min(o,v)+9);x.stroke();
+x.fillRect(px,220-Math.max(o,v),7,Math.max(4,Math.abs(v-o)))});
+x.strokeStyle='#b6ffd0';x.lineWidth=2;x.shadowColor='#00ff66';x.shadowBlur=8;x.beginPath();
+pts.forEach((v,i)=>i?x.lineTo(i*12+9,220-v):x.moveTo(9,220-v));x.stroke();
+</script></body></html>
